@@ -127,7 +127,7 @@
   </g>
   <g font-family="Segoe UI,Arial,sans-serif">
     <text x="109" y="125" font-size="23" font-weight="600" letter-spacing="6" fill="#83e5ff">VOICE + VISION</text>
-    <text x="100" y="252" font-size="142" font-weight="700" letter-spacing="-7" fill="#f6f9ff">Qwen<tspan fill="url(#glass)">Dive</tspan></text>
+    <text x="100" y="252" font-size="142" font-weight="700" letter-spacing="-7" fill="#f6f9ff">Open<tspan fill="url(#glass)">Dive</tspan></text>
     <text x="109" y="316" font-size="35" fill="#cad5ef">Full-duplex desktop copilot for Windows</text>
   </g>
 </svg>
