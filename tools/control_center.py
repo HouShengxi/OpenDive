@@ -245,7 +245,7 @@ def spawn(cmd: list[str], log_name: str) -> None:
     trace(f"spawned pid={p.pid}")
 
 
-def gateway_healthy(cfg: dict, timeout: float = 1.5) -> bool:
+def gateway_healthy(cfg: dict, timeout: float = 5.0) -> bool:
     """网关端口已监听且 /api/health 返回 OpenDive-Gateway 才算真正就绪。"""
     host = str(cfg.get("OPENDIVE_GATEWAY_HOST", "127.0.0.1")).strip() or "127.0.0.1"
     if host in ("0.0.0.0", "::", "[::]"):
