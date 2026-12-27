@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="README_zh.md">简体中文</a> ·
-  <a href="https://github.com/hnsbx/OpenDive/releases">Releases</a> ·
+  <a href="https://github.com/HouShengxi/OpenDive/releases">Releases</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
@@ -32,7 +32,7 @@ Never commit `.env`, API keys, tokens, certificates, voiceprint templates, or me
 
 ## Download and run
 
-1. Open [Releases](https://github.com/hnsbx/OpenDive/releases) and download `OpenDive-v0.1.0-win-x64.zip`.
+1. Open [Releases](https://github.com/HouShengxi/OpenDive/releases) and download `OpenDive-v0.1.0-win-x64.zip`.
 2. Extract it to a writable folder, for example `D:\OpenDive`.
 3. Run `OpenDiveControl.exe` and open **One-click setup**. The installer downloads the source, Python dependencies, FFmpeg, and ONNX speech models.
 4. In **Settings**, enter your OpenAI-compatible endpoint, model name, and API key if required, then choose **Save and apply**.
@@ -57,7 +57,7 @@ The Windows release already includes the transcribe.cpp 0.4.2 runtime under `ven
 Requirements: Windows 10/11 x64, Python 3.10–3.12, and an OpenAI-compatible model endpoint.
 
 ```powershell
-git clone https://github.com/hnsbx/OpenDive.git
+git clone https://github.com/HouShengxi/OpenDive.git
 cd OpenDive
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-client.txt -r requirements-server.txt pylnk3 cryptography

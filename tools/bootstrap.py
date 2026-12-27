@@ -49,7 +49,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) OpenDiveSetup/1.0
 # --------------------------------------------------------------------------- #
 GH_MIRRORS = ("https://gh-proxy.com/", "https://ghproxy.net/")
 
-REPO_ZIP_URL = "https://github.com/hnsbx/OpenDive/archive/refs/heads/main.zip"
+REPO_ZIP_URL = "https://github.com/HouShengxi/OpenDive/archive/refs/heads/main.zip"
 UV_ZIP_URL = "https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-pc-windows-msvc.zip"
 # uv 在 PyPI 上以 wheel 形式发布（内含 uv.exe / uvw.exe / uvx.exe），走国内 PyPI 镜像比 GitHub 加速镜像快得多
 UV_PYPI_INDEXES = (

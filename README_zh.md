@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="README.md">English</a> ·
-  <a href="https://github.com/hnsbx/OpenDive/releases">发行版</a> ·
+  <a href="https://github.com/HouShengxi/OpenDive/releases">发行版</a> ·
   <a href="docs/ARCHITECTURE.md">架构说明</a> ·
   <a href="LICENSE">MIT 许可</a>
 </p>
@@ -32,7 +32,7 @@ OpenDive 结合端侧语音处理、个人声纹校验、Windows UI 自动化、
 
 ## 下载与运行
 
-1. 打开[发行版页面](https://github.com/hnsbx/OpenDive/releases)，下载 `OpenDive-v0.1.0-win-x64.zip`。
+1. 打开[发行版页面](https://github.com/HouShengxi/OpenDive/releases)，下载 `OpenDive-v0.1.0-win-x64.zip`。
 2. 解压到有写入权限的目录，例如 `D:\OpenDive`。
 3. 运行 `OpenDiveControl.exe`，进入「一键配置」。程序会下载源码、Python 依赖、FFmpeg 和 ONNX 语音模型。
 4. 在「参数设置」中填写 OpenAI 兼容接口地址、模型名和可选 API Key，然后点击「保存并应用」。
@@ -57,7 +57,7 @@ Windows 发行包已在 `vendor\transcribe` 中包含 transcribe.cpp 0.4.2 运�
 要求：Windows 10/11 x64、Python 3.10–3.12，以及一个 OpenAI 兼容模型接口。
 
 ```powershell
-git clone https://github.com/hnsbx/OpenDive.git
+git clone https://github.com/HouShengxi/OpenDive.git
 cd OpenDive
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-client.txt -r requirements-server.txt pylnk3 cryptography
