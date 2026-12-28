@@ -1,10 +1,10 @@
 # OpenDive 技术架构
 
-> 版本：`OpenDive v0.1.0`
+> 版本：`OpenDive v0.2.0`
 >
 > 文档语言：[English overview](../README.md) · 简体中文
 
-OpenDive 是基于 [QwenDive](https://github.com/SSS-Sunshine/QwenDive) 衍生的本地优先 Windows 语音视觉助手。当前版本将语音采集、识别和声纹校验放在客户端，把屏幕理解、任务规划和动作编排交给用户配置的网关与 OpenAI 兼容模型服务。
+OpenDive 是本地优先的 Windows 语音视觉助手。当前版本将语音采集、识别和声纹校验放在客户端，把多路并发会话、屏幕理解、任务规划和动作编排交给用户配置的网关与 OpenAI 兼容模型服务。
 
 ## 1. 总体结构
 
@@ -17,10 +17,11 @@ flowchart LR
     VP --> Client
     Screen["FFmpeg 屏幕采集"] --> Client
     UIA["Windows UI Automation"] --> Client
+    OCR["WinRT OCR 词级定位"] --> Client
     Client <-->|"WSS :8151\n文本 / 控制 / 视频"| Gateway["OpenDive Gateway"]
     Gateway <-->|"OpenAI-compatible HTTP"| LLM["本地或远程模型服务\nBasalt / vLLM / 其他"]
     Gateway --> Client
-    Client --> Actions["Win32 键鼠、本地快捷指令\n讲解卡片与后台任务"]
+    Client --> Actions["Win32 键鼠与连续输入、窗口/浏览器/系统原语\nWinRT OCR click_text、本地快捷指令、讲解卡片与后台任务"]
 ```
 
 网关与模型服务是两个独立进程。默认网关地址为 `https://127.0.0.1:8151`，模型接口可以是本机 `http://127.0.0.1:8080/v1`，也可以是其他 OpenAI 兼容端点。
@@ -48,8 +49,12 @@ flowchart LR
 
 - FFmpeg 抓取屏幕并编码为 H.264，经独立 WebSocket 通道发送到网关。
 - Windows UI Automation 提供可见控件及其位置，与屏幕画面互补。
-- 常见确定性操作由 `client/local_shortcuts.py` 在本地执行。
+- 常见确定性操作由 `client/local_shortcuts.py` 在本地执行，包括本机应用目录优先检索与网页回退。
+- 语义化 OS 原语：原生 WinRT OCR `click_text`（`client/win_ocr.py`）、`window_op` / `browser_op` / `system_op`（`client/win_os_interface.py`）。
+- 连续键鼠与拖拽：受限时长长按、平滑拖拽、相对位移，以及失焦、超时和急停释键保护（`client/gestures.py`）。
+- 前台切换按 Alt+Tab 级标准处理，过滤不可见窗口并检测 UIPI 提权窗口，支持一键 UAC 提权重启。
 - 其他动作由网关规划后，通过 Win32 输入、窗口切换和后台任务组件执行。
+- 本地反馈记录保存在 `~/.opendive/`，可导出脱敏草稿（`client/feedback.py`、`client/feedback_ui.py`）。
 - 本地 SQLite 记忆与缩略图保存在 `~/.opendive/`，不会包含在源码或发行包中。
 
 ## 3. 网关与模型服务
@@ -58,11 +63,13 @@ flowchart LR
 - `/api/health` 返回服务身份、模型连通性和当前端侧 ASR/声纹模式。
 - `OPENDIVE_CPU_GATEWAY=1` 时，语音识别与声纹在 Windows 客户端执行，网关本身不需要 GPU。
 - 语言模型只需提供 OpenAI 兼容接口；模型名称、地址和可选 API Key 均由 `.env` 配置。
+- 多路并发全双工：`server/duplex_lanes.py` 按需把每会话扩容到最多 8 路通道（`OPENDIVE_MAX_LANES`），1 路执行器独占键鼠，其余锁无关通道并行处理视觉问答与讲解卡片，并通过 `SharedDuplexContext` 共享上下文；模型接口可用 `OPENDIVE_VLLM_URLS` 配置多端点负载均衡。
+- 语义化 OS 策略与技能卡由 `server/desktop_policy.py`、`server/windows_skills.py`、`server/utterance.py` 提供。
 - `server/voice_pipeline.py` 中保留了可选的服务端语音处理路径，但不是默认本机配置。
 
 ## 4. 网络协议
 
-为保持与上游协议的兼容性，WebSocket 路由名仍包含 `skydive`：
+为保持协议兼容，WebSocket 路由名仍包含 `skydive`：
 
 | 路由 | 用途 |
 | --- | --- |
@@ -97,7 +104,11 @@ flowchart LR
 | `tools/` | 控制中心、一键配置和声纹命令行工具 |
 | `scripts/download_models.py` | ONNX 模型下载与 ERes2NetV2 哈希校验 |
 | `vendor/transcribe/` | 仅发行包包含的 transcribe.cpp 原生运行时 |
-| `tests/` | 工作流回归测试 |
-| `docs/RELEASE_v0.1.0.md` | 中英文发行说明 |
+| `tests/` | 工作流、多路并发、语义接口、反馈与回归测试 |
+| `docs/FULL_DUPLEX.md` | 多路并发全双工运行时说明 |
+| `docs/DESKTOP_FEEDBACK_zh.md` | 桌面操作、插话与本机反馈说明 |
+| `docs/INPUT.md` | 连续键鼠与拖拽协议 |
+| `docs/RELEASE_v0.2.0.md` | 当前版本中英文发行说明 |
+| `docs/RELEASE_v0.1.0.md` | 首个公开版本发行说明 |
 
-项目采用 MIT 许可，上游版权声明保留在 `LICENSE` 中。
+项目采用 MIT 许可，版权声明保留在 `LICENSE` 中。

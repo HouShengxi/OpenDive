@@ -4,7 +4,7 @@
 
 **OpenDive 平替 SkyDive：本地优先、可随时打断的 Windows 语音视觉桌面助手。**
 
-这是 OpenDive 的首个公开版本，基于 QwenDive 衍生并保留上游 MIT 许可。
+这是 OpenDive 的首个公开版本，保留原始 MIT 许可。
 
 ### 本版内容
 
@@ -33,7 +33,7 @@
 
 **OpenDive — an open-source alternative to SkyDive: a local-first, interruptible voice-and-vision copilot for Windows.**
 
-This is the first public OpenDive release. It is derived from QwenDive and retains the upstream MIT license.
+This is the first public OpenDive release and retains the original MIT license.
 
 ### Included
 

@@ -48,3 +48,6 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local PyInstaller build workspace
+.build_v*/
